@@ -1,0 +1,452 @@
+/* Base Styles & Typography */
+:root {
+    --primary-color: #6a1b9a; /* Deep Purple */
+    --secondary-color: #f3e5f5; /* Light Lavender/BG Color */
+    --text-dark: #333;
+    --text-light: #fff;
+    --accent-color: #ba68c8; /* Lighter Purple for accents */
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: #f7f7f7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Utility Classes --- */
+.primary-bg-section {
+    background-color: var(--secondary-color);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* --- Top Bar --- */
+.top-bar {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 8px 0;
+    font-size: 0.9em;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar .social-icons a {
+    color: var(--text-light);
+    margin-left: 15px;
+    font-size: 1.1em;
+}
+
+/* --- Header/Navigation --- */
+header {
+    background-color: var(--text-light);
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.main-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo img {
+    height: 40px; /* Adjust as needed for your logo image */
+    margin-bottom: 5px;
+}
+
+.logo h1 {
+    font-size: 1.2em;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.logo p {
+    font-size: 0.8em;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav ul li a.active,
+nav ul li a:hover:not(.book-btn-nav) {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.book-btn-nav {
+    background-color: var(--primary-color);
+    color: var(--text-light) !important;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border-bottom: none !important;
+    margin-left: 20px;
+}
+
+.book-btn-nav:hover {
+    background-color: var(--accent-color);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background-color: var(--secondary-color);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+    min-height: 500px;
+}
+
+.hero-section .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.cta-buttons a {
+    margin-right: 15px;
+}
+
+.hero-image-placeholder {
+    /* To mimic the shape and image in the design */
+    width: 450px;
+    height: 450px;
+    background: url('hero-bg-image.jpg') no-repeat center center/cover; /* Replace with your image */
+    border-radius: 50%;
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* Optional: Add the purple shape using a pseudo-element */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 700px;
+    height: 700px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* --- About Us Section --- */
+.about-section {
+    padding: 60px 0;
+}
+
+.about-section h3 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 5%;
+}
+
+.doctor-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.about-content p {
+    font-size: 1.1em;
+    padding-right: 20px;
+}
+
+/* --- Services Section --- */
+.services-section {
+    padding: 60px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.service-category {
+    padding: 30px;
+    background-color: var(--text-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.service-category h4 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.service-category h4 i {
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+.service-category ul {
+    list-style: none;
+    text-align: left;
+}
+
+.service-category ul li {
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    font-size: 0.95em;
+    display: flex;
+    align-items: flex-start;
+}
+
+.icon-bullet {
+    color: var(--primary-color);
+    font-size: 0.7em;
+    margin-right: 8px;
+    margin-top: 5px;
+}
+
+/* --- Secondary Info (Testimonials & Contact) --- */
+.secondary-info-section {
+    padding: 60px 0;
+    position: relative;
+    /* Creating the curved bottom shape */
+    clip-path: ellipse(100% 100% at 50% 100%); 
+}
+
+.secondary-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    padding-top: 50px;
+}
+
+.info-block {
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.info-block h4 {
+    color: var(--primary-color);
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.testimonials-block .subtitle {
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.testimonials-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.testimonial-card {
+    flex: 0 0 30%; /* Ensure cards don't stretch */
+    min-width: 150px;
+    text-align: center;
+}
+
+.testimonial-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid var(--accent-color);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    font-size: 0.9em;
+    color: var(--text-dark);
+}
+
+/* Contact Details */
+.contact-details-block address {
+    margin-bottom: 20px;
+    font-style: normal;
+}
+
+.map-placeholder iframe {
+    border-radius: 5px;
+    display: block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Contact Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--font-family);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-form button.btn-primary {
+    width: 100%;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 20px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.footer-links a {
+    color: var(--text-light);
+    margin-left: 20px;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+footer .social-icons a {
+    color: var(--text-light);
+    margin-left: 15px;
+}
